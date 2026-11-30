@@ -293,7 +293,7 @@ body.boardmode .stage .nav{flex:none;margin-top:10px}
 .supsw{display:inline-flex;gap:4px;align-items:center;margin-left:auto}.supsw .btn{min-width:2.2em}
 .dgl{margin:.25em 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85em;line-height:1.25}.dgw{font-size:clamp(.85rem,1.75vh,1.25rem)}
 .supnote{display:inline-block;margin:.3em 0;padding:.1em .8em;border-radius:999px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);font-weight:700}.task.supon .reveal.show,.task.supon .tbk{font-size:1.05em}
-.slide .task.supon .fig.sc svg{height:auto!important;max-height:32vh!important;width:auto;max-width:100%}
+.slide .task.supon .fig.sc svg{height:auto!important;max-height:27vh!important;width:auto;max-width:100%}
 @media (min-width:901px){
 body.slidesmode .main{grid-template-columns:minmax(0,1fr) 64px;grid-template-rows:auto minmax(0,1fr)}
 body.slidesmode .rail{grid-column:1/-1;grid-row:1;flex-direction:row;align-items:center;padding:3px 8px;gap:6px;overflow-x:auto;overflow-y:hidden}
@@ -303,10 +303,14 @@ body.slidesmode .step small,body.slidesmode .rail .bar{display:none}
 body.slidesmode .step b{font-size:.9rem}
 body.slidesmode .stage{grid-column:1;grid-row:2}
 body.slidesmode .dock{grid-column:2;grid-row:2}}
-.slide .task .fig.sc svg{max-height:54vh;width:100%;margin:0 auto}
+.slide .task .fig.sc svg{max-height:46vh;width:100%;margin:0 auto}
 .tips{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;padding:8px 44px 8px 12px;border:2px solid var(--warn);border-radius:12px;background:var(--warn-soft);font-size:clamp(.9rem,1.9vh,1.35rem);max-height:34vh;overflow:auto}
 .tips ul{margin:.2em 0 0;padding-left:1.1em}.tips li{margin-bottom:.2em}.tipc.stu{border-left:2px dashed var(--warn);padding-left:10px}.tips>.btn{position:absolute;top:6px;right:6px}
 @media (max-width:900px){.tips{grid-template-columns:1fr}}
+.dch{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:6px 10px;border:2px solid var(--accent);border-radius:12px;background:var(--accent-soft);font-size:clamp(.95rem,2vh,1.4rem)}
+.dchh{font-weight:700}.dchip{display:flex;gap:8px;align-items:center;padding:4px 12px;border-radius:999px;background:var(--card,#fff);border:1px solid var(--line);cursor:pointer}
+.dchip input{width:22px;height:22px;min-height:0;accent-color:var(--accent)}.dchip.ok{background:var(--accent);color:#fff;border-color:var(--accent)}.dchip.ok span{font-weight:600}
+.dsum{flex:none;font-family:var(--f-mono);padding:4px 10px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent)}
 </style>
 
 <div class="app" id="app">
@@ -1393,7 +1397,7 @@ function tipsFor(sl,l){let key='gen';for(const [re,k] of TIPKEYS)if(re.test(sl.t
  const sor=isSor(l),H={
  topic:[[T('Назовите тему и дайте классу прочитать её вслух; напомните, что этапы урока видны на полосе сверху.','Тақырыпты атап, сынып дауыстап оқысын; кезеңдер жоғарыдағы жолақта көрінетінін еске салыңыз.')],[T('Читают тему, записывают число и тему в тетрадь.','Тақырыпты оқиды, күні мен тақырыбын дәптерге жазады.')]],
  goals:[[T('Зачитайте цель и свяжите с жизнью: зачем это нужно? Спросите, что из цели уже знакомо.','Мақсатты оқып, өмірмен байланыстырыңыз: бұл не үшін керек? Мақсаттан не таныс екенін сұраңыз.')],[T('Читают цель про себя, называют, что уже знают.','Мақсатты ішінен оқиды, нені білетінін айтады.')]],
- crit:[[T('Кратко пройдите 3 критерия и 10 дескрипторов. Скажите: в конце урока вы сами отметите баллы.','3 критерий мен 10 дескрипторды қысқаша шолыңыз. Сабақ соңында баллды өздері белгілейтінін айтыңыз.')],[T('Запоминают, по чему будут оценивать себя; уточняют непонятные дескрипторы.','Өздерін қандай өлшемдермен бағалайтынын есте сақтайды; түсініксіз дескрипторды нақтылайды.')]],
+ crit:[[T('Кратко пройдите 3 критерия и 10 дескрипторов. Скажите: баллы вы отмечаете сами по ходу урока, на слайдах появляется «🎯 Фиксируй балл».','3 критерий мен 10 дескрипторды қысқаша шолыңыз. Баллды сабақ барысында өздері белгілейтінін, слайдтарда «🎯 Балл белгіле» шығатынын айтыңыз.')],[T('Запоминают, по чему будут оценивать себя; уточняют непонятные дескрипторы.','Өздерін қандай өлшемдермен бағалайтынын есте сақтайды; түсініксіз дескрипторды нақтылайды.')]],
  prob:[[T('Демонстрация: ','Демонстрация: ')+(l.hook||''),T('Задайте вопрос и не отвечайте. Попросите 2–3 гипотезы по заготовке «Я думаю, что …, потому что …» и запишите их – вернётесь в конце урока.','Сұрақ қойып, жауап бермеңіз. «Мен ойлаймын, …, өйткені …» үлгісімен 2–3 болжам сұраңыз да, жазып қойыңыз – сабақ соңында қайтасыз.')],[T('Наблюдают, обсуждают в паре, говорят гипотезу по заготовке.','Бақылайды, жұпта талқылайды, болжамды үлгі бойынша айтады.')]],
  diag:[[T('Задайте 3 вопроса классу, дайте 1–2 мин на письменный ответ. Откройте ответы кнопкой «Ответ»: ученики сверяют и считают баллы. Нажимайте «+1» по поднятым рукам.','Сыныпқа 3 сұрақ қойып, жазбаша жауапқа 1–2 мин беріңіз. «Жауабы» батырмасымен жауапты ашыңыз: оқушылар салыстырып, балын санайды. Көтерілген қолға қарай «+1» басыңыз.')],[T('Отвечают письменно на карточке, сверяют с ответами, показывают результат рукой (0–1 / 2 / 3 балла).','Карточкаға жазбаша жауап береді, жауаппен салыстырады, нәтижені қолмен көрсетеді (0–1 / 2 / 3 балл).')]],
  konsp:[[T('Открывайте блоки по одному. Перед открытием спросите класс, что будет в блоке. Блоки с ✎ ученики записывают в тетрадь.','Блоктарды бір-бірден ашыңыз. Ашар алдында блокта не болатынын сұраңыз. ✎ белгілі блоктарды оқушылар дәптерге жазады.')],[T('Называют ожидаемое понятие или формулу, записывают в тетрадь блоки с ✎.','Күтілетін ұғымды немесе формуланы атайды, ✎ белгілі блоктарды дәптерге жазады.')]],
@@ -1414,12 +1418,29 @@ function tipsFor(sl,l){let key='gen';for(const [re,k] of TIPKEYS)if(re.test(sl.t
  gen:[[T('Ведите слайд по плану урока (вкладка «Методика»).','Слайдты сабақ жоспарына сай жүргізіңіз («Әдістеме» қойындысы).')],[T('Выполняют задание на слайде.','Слайдтағы тапсырманы орындайды.')]]};
  return H[key]}
 function tipsHtml(sl,l){if(!st.tip)return '';const [a,b]=tipsFor(sl,l);return `<div class="tips"><div class="tipc"><b>${esc(T('Учителю','Мұғалімге'))}</b><ul>${a.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div><div class="tipc stu"><b>${esc(T('Ученики делают','Оқушылар жасайды'))}</b><ul>${b.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div><button class="btn mini" data-tip="1" aria-label="close">✕</button></div>`}
+/* ---------- баллы по ходу урока: дескрипторы на слайдах ---------- */
+function keyOfSl(sl){for(const [re,k] of TIPKEYS)if(re.test(sl.tt))return k;return 'gen'}
+function dscPlan(list,l){const ds=l.crit.flatMap(c=>c.d),K=list.map(keyOfSl),last=list.length-1,
+ fi=(f)=>{const i=list.findIndex((x,j)=>f(x,j,K[j]));return i<0?-1:i},
+ tk=list.map((x,j)=>x.st===4&&K[j]!=='chal'?j:-1).filter(j=>j>=0),
+ text=fi((x,j,k)=>k==='text'),qs=fi((x,j,k)=>k==='qs'),smp=fi((x,j,k)=>k==='sample'),grp=fi((x,j,k)=>k==='group'),
+ wk=fi((x,j,k)=>k==='work'&&x.st===3),tb=fi((x,j,k)=>k==='work'&&x.st===3&&/Таблица|кесте/.test(x.tt)),peer=fi((x,j,k)=>k==='peer'),cc=fi((x,j,k)=>k==='concl'&&x.st===3);
+ const pick=(...a)=>{for(const i of a)if(i!=null&&i>=0)return i;return last};
+ const role=/роль|рөл/.test(ds[7]||'');
+ const tgt=[pick(text,qs),pick(qs),pick(smp,qs),pick(tk[0]),pick(tk[1]),pick(tk[1]),pick(tk[2]),role?pick(grp,wk):pick(wk,grp),pick(tb,peer,wk),pick(cc,peer)];
+ const by={};ds.forEach((d,i)=>{const t=i<10?tgt[i]:last;(by[t]=by[t]||[]).push(i)});return {ds,by}}
+function dscClean(d){return d.replace(/\s*\([^)]*\)/g,'').replace(/((вывод|қорытынды)[^:;]*):.*$/i,'$1').replace(/[;.]$/,'')}
+function dscCount(){const l=L();let n=0;l.crit.flatMap(c=>c.d).forEach((d,i)=>{if(cs.checked[st.lesson+'_c'+i])n++});return n}
+function dscLv(n){const u=U();return n>=9?u.lvH:n>=6?u.lvM:u.lvL}
+function dscUpd(){const n=dscCount();document.querySelectorAll('.dsm').forEach(e=>e.textContent=n);document.querySelectorAll('.dlv').forEach(e=>e.textContent=dscLv(n));document.querySelectorAll('.dchip input[data-cd]').forEach(i=>{i.closest('.dchip').classList.toggle('ok',i.checked)})}
+function dscHtml(list,idx,l){const {ds,by}=dscPlan(list,l),a=by[idx]||[];const fin=keyOfSl(list[idx])==='refl'||idx===list.length-1&&!!by[idx];if(!a.length&&!fin)return '';
+ return `<div class="dch"><span class="dchh">🎯 ${esc(T('Фиксируй балл','Балл белгіле'))}</span>${a.map(i=>`<label class="dchip ${cs.checked[st.lesson+'_c'+i]?'ok':''}"><input type="checkbox" data-cd="c${i}" ${cs.checked[st.lesson+'_c'+i]?'checked':''}><span>${esc(dscClean(ds[i]))}</span></label>`).join('')}${fin?`<span class="dchh">${esc(T('Итого','Барлығы'))}: <b class="dsm">${dscCount()}</b> / 10 · <b class="dlv">${esc(dscLv(dscCount()))}</b></span>`:''}</div>`}
 function slideHtml(){const l=L(),u=U(),list=slideList(l);st.slide=Math.max(0,Math.min(list.length-1,st.slide|0));const s=list[st.slide];
   const head=`<div class="sdh"><span class="bn">${s.st+1}</span><b>${esc(stageTitle(s.st))}</b><span class="tt">${esc(s.tt)}</span></div>`;
   const body=s.cls==='hero'?`<div class="sd hero">${s.html}</div>`:`<div class="slide sd ${s.cls}">${s.html}</div>`;
   const dots=list.map((x,k)=>`<button data-slide="${k}" class="${k===st.slide?'on':k<st.slide?'pass':''}" aria-label="${k+1}"></button>`).join('');
-  const nav=`<div class="sd-nav"><button class="btn" data-sl="-1" ${st.slide===0?'disabled':''}>← ${esc(u.prev)}</button><div class="sd-dots">${dots}</div><span class="sd-n">${st.slide+1} / ${list.length}</span><button class="btn ${st.tip?'on':''}" data-tip="1" aria-pressed="${st.tip}">💡 ${esc(T('Подсказки','Кеңестер'))}</button><button class="btn pri" data-sl="1" ${st.slide===list.length-1?'disabled':''}>${esc(u.next)} →</button></div>`;
-  return head+body+tipsHtml(s,l)+nav}
+  const nav=`<div class="sd-nav"><button class="btn" data-sl="-1" ${st.slide===0?'disabled':''}>← ${esc(u.prev)}</button><div class="sd-dots">${dots}</div><span class="sd-n">${st.slide+1} / ${list.length}</span><span class="dsum" title="${esc(T('Баллы за урок','Сабақ баллы'))}">🎯 <b class="dsm">${dscCount()}</b>/10</span><button class="btn ${st.tip?'on':''}" data-tip="1" aria-pressed="${st.tip}">💡 ${esc(T('Подсказки','Кеңестер'))}</button><button class="btn pri" data-sl="1" ${st.slide===list.length-1?'disabled':''}>${esc(u.next)} →</button></div>`;
+  return head+body+dscHtml(list,st.slide,l)+tipsHtml(s,l)+nav}
 function goSlide(k){const list=slideList(L());k=Math.max(0,Math.min(list.length-1,k));const s=list[k],ch=s.st!==st.stage;st.slide=k;st.stage=s.st;renderRail();renderStage();if(ch)tmSet(stageMin()*60)}
 function slideFirstOf(i){const list=slideList(L());const k=list.findIndex(x=>x.st===i);return k<0?0:k}
 
@@ -1535,7 +1556,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a,input,[
   else if(t.id==='pkGo')pkGo();else if(t.id==='pkRst'){pk.pool=null;$('pkOut').textContent='?';$('pkOut').classList.add('go');$('pkLeft').textContent=pickItems().length}
   else if(t.id==='pkMk')pkGroups();
   else if(d.lt){lt[d.lt]++;toolLight()}else if(d.ltm){lt[d.ltm]=Math.max(0,lt[d.ltm]-1);toolLight()}else if(d.ltr!==undefined){lt.g=lt.y=lt.r=0;toolLight()}
-  else if(d.cd){cs.checked[st.lesson+'_'+d.cd]=t.checked;critSum()}
+  else if(d.cd){cs.checked[st.lesson+'_'+d.cd]=t.checked;critSum();dscUpd()}
   else if(d.ccl!==undefined){Object.keys(cs.checked).forEach(k=>{if(k.startsWith(st.lesson+'_'))delete cs.checked[k]});toolCrit()}
   else if(t.id==='smAdd'){let url=$('smU').value.trim();if(url&&!/^https?:\/\//i.test(url))url='https://'+url;try{new URL(url)}catch(x){toast('URL?');return}const a=simLinks();a.push({n:$('smN').value.trim(),u:url});S.set('sim'+st.lesson,a);toolSim()}
   else if(d.smd!==undefined){const a=simLinks();a.splice(+d.smd,1);S.set('sim'+st.lesson,a);toolSim()}
